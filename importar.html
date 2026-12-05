@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>micartuchadAPP</title>
+<style>body{margin:0;background:#0a0a10;color:#f2eefc;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}</style></head>
+<body><p>Trasladando tu colección…</p>
+<script>
+// Recibe la colección que traía el usuario desde la dirección antigua de la app y la guarda aquí.
+// Si aquí ya hay una colección, se queda la que tenga más juegos marcados.
+(function () {
+  function size(v) { return v ? (v.match(/"(have|want)":true/g) || []).length : 0; }
+  try {
+    var m = location.hash.match(/^#d=(.+)$/);
+    if (m) {
+      var d = JSON.parse(decodeURIComponent(m[1]));
+      var inc = d.micartuchadAPP, cur = localStorage.getItem('micartuchadAPP');
+      if (inc && size(inc) > size(cur)) {
+        for (var k in d) if (/^micartuchadAPP/.test(k) && typeof d[k] === 'string') localStorage.setItem(k, d[k]);
+      }
+    }
+  } catch (e) {}
+  location.replace('./');
+})();
+</script></body></html>
