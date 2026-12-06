@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#1f2937">
     <title>micartuchadAPP</title>
+    <!-- Instalable como app (PWA): manifiesto e iconos en la raíz de la web -->
+    <link rel="manifest" href="/micartuchadapp.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon192.png">
+    <link rel="apple-touch-icon" href="/icon192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="micartuchadAPP">
     <!-- Fuentes opcionales: si no hay internet, la app usa fuentes del sistema y funciona igual -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3207,8 +3214,9 @@
             if (reduce) draw(); else requestAnimationFrame(tick);
         })();
 
-        // Contador de aperturas: solo cuando la app se usa publicada en pixelretrolovers.github.io/micartuchadapp,
-        // no en el APK ni en el .bat de PC. Suma 1 por sesión del navegador en el contador de la web del estudio.
+        // Contador de aperturas: solo cuando la app se usa publicada en pixelretrolovers.github.io/micartuchadapp
+        // (también desde la app instalada o el APK de PWABuilder, que abren esa misma dirección), no en el .bat de PC.
+        // Suma 1 por sesión en el contador de la web del estudio.
         // La marca se pone al enviar: desde otro dominio el navegador puede no dejar leer la respuesta (CORS),
         // aunque la visita ya se haya sumado.
         if (location.hostname === 'pixelretrolovers.github.io') {
@@ -3218,6 +3226,13 @@
                     fetch('https://pixelretrolovers.pages.dev/api/app-views', { method: 'POST', cache: 'no-store' }).catch(() => {});
                 }
             } catch (e) {}
+        }
+
+        // App instalable y sin conexión (PWA): solo publicada en https (o en local para probar), no en el .bat de PC
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/micartuchadapp-sw.js', { scope: '/micartuchadapp' }).catch(() => {});
+            });
         }
 
         // Presentación del estudio: ~3 s, o antes si se toca la pantalla

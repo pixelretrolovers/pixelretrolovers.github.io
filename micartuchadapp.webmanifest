@@ -1,0 +1,19 @@
+{
+  "id": "/micartuchadapp",
+  "name": "micartuchadAPP",
+  "short_name": "micartuchadAPP",
+  "description": "Tu colección retro de juegos y consolas: marca lo que tienes y lo que te falta, por región.",
+  "lang": "es",
+  "start_url": "/micartuchadapp",
+  "scope": "/micartuchadapp",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#1f2937",
+  "categories": ["games", "entertainment", "utilities"],
+  "icons": [
+    { "src": "/icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
