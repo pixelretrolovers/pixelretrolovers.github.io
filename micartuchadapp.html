@@ -956,6 +956,24 @@
             --win-top: rgba(78, 44, 24, .92); --win-bottom: rgba(42, 24, 14, .95);
             --row-top: rgba(72, 40, 22, .9);  --row-bottom: rgba(40, 22, 12, .93);
         }
+        /* ---------- MS-DOS (gris claro de la línea de comandos sobre azul de pantalla de DOS) ---------- */
+        [data-brand="dos"] {
+            --neon: #d8dde6; --neon-soft: rgba(216, 221, 230, .6); --brand-row: rgba(120, 140, 255, .26);
+            --neon-glow: 0 0 6px rgba(216, 221, 230, .45), 0 0 18px rgba(70, 90, 255, .3), inset 0 0 12px rgba(216, 221, 230, .07);
+            --neon-glow-strong: 0 0 8px rgba(216, 221, 230, .8), 0 0 26px rgba(70, 90, 255, .5), inset 0 0 14px rgba(216, 221, 230, .12);
+            --win-top: rgba(16, 22, 120, .92); --win-bottom: rgba(8, 10, 70, .95);
+            --row-top: rgba(16, 22, 110, .9);  --row-bottom: rgba(8, 10, 64, .93);
+        }
+        /* Desarrolladoras de DOS: disquete de 3½" con etiqueta, sobre el azul de DOS con el cursor "C:\>_" */
+        .console-card.art[data-brand="dos"] { background:
+            repeating-linear-gradient(0deg, #9aa0ad 0 2px, transparent 2px 7px) 50% 70px / 54px 22px no-repeat,    /* renglones */
+            linear-gradient(#f1efe6, #f1efe6) 50% 64px / 64px 32px no-repeat,                                    /* etiqueta */
+            linear-gradient(#1b1d22, #1b1d22) calc(50% + 7px) 18px / 9px 18px no-repeat,                          /* ventana */
+            linear-gradient(90deg, #8e939c, #d7dbe2 45%, #9ca1aa) 50% 14px / 40px 26px no-repeat,                 /* chapa */
+            linear-gradient(#0d0e11, #0d0e11) calc(50% - 36px) 88px / 6px 6px no-repeat,                          /* protección */
+            linear-gradient(160deg, #3a3f4a, #1e2128) 50% 10px / 88px 88px no-repeat,                             /* disquete */
+            linear-gradient(180deg, #0a10a0, #050868); }
+
         /* ---------- OTRAS CONSOLAS (morado) ---------- */
         [data-brand="otras"] {
             --neon: #c084fc; --neon-soft: rgba(192, 132, 252, .62); --brand-row: rgba(192, 132, 252, .28);
@@ -1770,6 +1788,63 @@
             hwgx4000_pal: ['Amstrad GX4000 (1990)', 'Amstrad 464 Plus (1990)', 'Amstrad 6128 Plus (1990)']
         };
         Object.assign(gameLists, HW_LISTS);
+        // ===== JUEGOS DE MS-DOS por desarrolladora (en pruebas) =====
+        // Interruptor: false = el bloque MS-DOS no aparece y la app queda como antes (las marcas se guardan igual).
+        // Listas generadas con herramientas/dos_lists.py (Wikipedia + comprobación de quién desarrolló cada juego)
+        const DOS_GAMES = true;
+        const DOS_LISTS = {
+            dossierra_world: ["3-D Helicopter Simulator", "Beast Within, The: A Gabriel Knight Mystery", "Black Cauldron, The", "Castle of Dr. Brain", "Codename: ICEMAN", "Colonel's Bequest, The", "Conquests of Camelot: The Search for the Grail", "Conquests of the Longbow: The Legend of Robin Hood", "Crazy Nick's Picks - King Graham's Board Game Challenge", "Crazy Nick's Picks - Parlor Games with Laura Bow", "Dagger of Amon Ra, The", "Daryl F. Gates' Police Quest: SWAT", "Donald Duck's Playground", "EcoQuest 2: Lost Secret of the Rainforest", "EcoQuest: The Search for Cetus", "Fates of Twinion", "Freddy Pharkas: Frontier Pharmacist", "Gabriel Knight: Sins of the Fathers", "Gold Rush!", "Hero's Quest: So You Want to Be a Hero", "Hoyle's Official Book of Games: Volume 1", "Hoyle's Official Book of Games: Volume 2", "Hoyle's Official Book of Games: Volume 3", "Island of Dr. Brain, The", "Jones in the Fast Lane", "King's Quest", "King's Quest II: Romancing the Throne", "King's Quest III: To Heir Is Human", "King's Quest IV: The Perils of Rosella", "King's Quest V: Absence Makes the Heart Go Yonder!", "King's Quest VI: Heir Today, Gone Tomorrow", "King's Quest VII: The Princeless Bride", "King's Quest: Quest for the Crown (SCI remake)", "Leisure Suit Larry 5: Passionate Patti Does a Little Undercover Work", "Leisure Suit Larry 6: Shape Up or Slip Out!", "Leisure Suit Larry Goes Looking for Love (in Several Wrong Places)", "Leisure Suit Larry III: Passionate Patti in Pursuit of the Pulsating Pectorals", "Leisure Suit Larry in the Land of the Lounge Lizards", "Leisure Suit Larry in the Land of the Lounge Lizards (SCI remake)", "Leisure Suit Larry: Love for Sail!", "Lighthouse: The Dark Being", "Mickey's Space Adventure", "Mixed-Up Fairy Tales", "Mixed-Up Mother Goose", "Mixed-Up Mother Goose (SCI remake)", "Mixed-Up Mother Goose (VGA remake)", "Oil's Well", "Pepper's Adventures in Time", "Phantasmagoria: A Puzzle of Flesh", "Police Quest I: In Pursuit of the Death Angel (SCI Remake)", "Police Quest II: The Vengeance", "Police Quest III: The Kindred", "Police Quest IV: Open Season", "Police Quest: In Pursuit of the Death Angel", "Quest for Glory II: Trial by Fire", "Quest for Glory III: Wages of War", "Quest for Glory: Shadows of Darkness", "Quest for Glory: So You Want to Be a Hero (SCI Remake)", "Roberta Williams' Phantasmagoria", "Slater & Charlie Go Camping", "Space Quest 6: Roger Wilco in the Spinal Frontier", "Space Quest II: Vohaul's Revenge", "Space Quest III: The Pirates of Pestulon", "Space Quest IV: Roger Wilco and the Time Rippers", "Space Quest: The Sarien Encounter", "Space Quest: The Sarien Encounter (SCI remake)", "Torin's Passage", "Winnie the Pooh in the Hundred Acre Wood"],
+            doslucas_world: ["Afterlife", "Battlehawks 1942", "Day of the Tentacle", "Dig, The", "Full Throttle", "Indiana Jones and the Fate of Atlantis", "Indiana Jones and the Last Crusade: The Graphic Adventure", "Loom", "Maniac Mansion", "Monkey Island 2: LeChuck's Revenge", "Mortimer and the Riddles of the Medallion", "PHM Pegasus", "Sam & Max Hit the Road", "Secret of Monkey Island, The", "Secret Weapons of the Luftwaffe", "Secret Weapons of the Luftwaffe: Do335 Pfeil", "Secret Weapons of the Luftwaffe: He162 Volksjaeger", "Secret Weapons of the Luftwaffe: P-38: Lightning", "Secret Weapons of the Luftwaffe: P-80: Shooting Star", "Star Wars X-Wing: B-Wing", "Star Wars X-Wing: Imperial Pursuit", "Star Wars: Dark Forces", "Star Wars: Rebel Assault", "Star Wars: Rebel Assault II: The Hidden Empire", "Star Wars: TIE Fighter", "Star Wars: TIE Fighter: Defender of the Empire", "Star Wars: TIE Fighter: Enemies of the Empire", "Star Wars: X-Wing", "Strike Fleet", "Their Finest Hour", "Their Finest Missions: Volume One", "Zak McKracken and the Alien Mindbenders"],
+            dosorigin_world: ["2400 A.D.", "Autoduel", "Bad Blood", "BioForge", "Crusader: No Regret", "Crusader: No Remorse", "CyberMage: Darklight Awakening", "Jane's AH-64D Longbow", "Knights of Legend", "Moebius: The Orb of Celestial Harmony", "Ogre", "Omega", "Pacific Strike", "Pagan: Ultima VIII", "Pagan: Ultima VIII - Speech Pack", "Privateer: Righteous Fire", "Space Rogue", "Strike Commander", "Tangled Tales: The Misadventures of a Wizard's Apprentice", "Times of Lore", "Ultima I: The First Age of Darkness", "Ultima III: Exodus", "Ultima IV: Quest of the Avatar", "Ultima V: Warriors of Destiny", "Ultima VI: The False Prophet", "Ultima VII Part Two: Serpent Isle", "Ultima VII: Forge of Virtue", "Ultima VII: Part Two - The Silver Seed", "Ultima VII: The Black Gate", "Ultima: Worlds of Adventure 2: Martian Dreams", "Windwalker", "Wing Commander", "Wing Commander Academy", "Wing Commander II: Vengeance of the Kilrathi", "Wing Commander II: Vengeance of the Kilrathi - Special Operations 1", "Wing Commander II: Vengeance of the Kilrathi - Special Operations 2", "Wing Commander II: Vengeance of the Kilrathi - Speech Accessory Pack", "Wing Commander III: Heart of the Tiger", "Wing Commander IV: The Price of Freedom", "Wing Commander: Armada", "Wing Commander: Privateer", "Wing Commander: Privateer - Speech Pack", "Wing Commander: The Secret Missions", "Wing Commander: The Secret Missions 2 - Crusade", "Wings of Glory", "Worlds of Ultima: The Savage Empire"],
+            dosmicroprose_world: ["1942: The Pacific Air War", "1942: The Pacific Air War Scenario", "Acrojet", "Across the Rhine", "Airborne Ranger", "B-17 Flying Fortress", "BloodNet", "Challenge of the Five Realms", "Civilization", "Colonization", "Covert Action", "Darklands", "Dogfight", "Dragonsphere", "F-117A Nighthawk Stealth Fighter 2.0", "F-15 Strike Eagle II", "F-15 Strike Eagle III", "F-19 Stealth Fighter", "Fields of Glory", "Fleet Defender", "Fleet Defender: Scenario", "Grand Prix", "Grand Prix 2", "Gunship", "Gunship 2000", "Gunship 2000: Islands & Ice", "Harrier Jump Jet", "Hyperspeed", "Knights of the Sky", "Lightspeed", "M1 Tank Platoon", "Pirates! Gold", "Red Storm Rising", "Return of the Phantom", "Rex Nebular and the Cosmic Gender Bender", "Sid Meier's Pirates!", "Sid Meier's Railroad Tycoon", "Sid Meier's Railroad Tycoon Deluxe", "Silent Service", "Silent Service II", "Sword of the Samurai", "Task Force 1942", "UFO: Enemy Unknown", "Virtual Karts", "X-COM: Terror from the Deep"],
+            doswestwood_world: ["BattleTech: The Crescent Hawk's Inception", "BattleTech: The Crescent Hawk's Revenge", "Blackjack Academy", "Circuit's Edge", "Command & Conquer", "Command & Conquer: Red Alert", "Donald's Alphabet Chase", "DragonStrike", "Dune II", "Eye of the Beholder", "Eye of the Beholder II: The Legend of Darkmoon", "Goofy's Railway Express", "Hillsfar", "Lands of Lore: Guardians of Destiny", "Lands of Lore: The Throne of Chaos", "Legend of Kyrandia, The", "Legend of Kyrandia, The: Hand of Fate", "Legend of Kyrandia, The: Malcolm's Revenge", "Lion King, The", "Mars Saga", "Mickey's Runaway Zoo", "Mines of Titan", "Nightmare on Elm Street, A", "Questron II"],
+            dosid_world: ["Catacomb 3-D", "Commander Keen in Aliens Ate My Babysitter", "Commander Keen in Goodbye, Galaxy", "Commander Keen in Invasion of the Vorticons", "Commander Keen in Keen Dreams", "Dangerous Dave in the Haunted Mansion", "Doom", "Doom II", "Hovertank 3D", "Quake", "Rescue Rover", "Rescue Rover 2", "Shadow Knights", "Spear of Destiny", "Tiles of the Dragon", "Ultimate Doom, The", "Wolfenstein 3D"],
+            dosdinamic_world: ["After the War", "Army Moves", "Cosmic Sheriff", "El Capitán Trueno", "Fernando Martin Basket Master", "Freddy Hardest", "Game Over", "Megacorp", "Narco Police", "Navy Moves", "Phantis", "Risky Woods", "Satán"],
+            dosssi_world: ["50 Mission Crush", "Allied General", "Arnhem", "B-24", "Battle for Normandy", "Battle of Antietam", "Battle of the Bulge, The: Tigers in the Snow", "Battles of Napoleon", "Buck Rogers: Countdown to Doomsday", "Buck Rogers: Matrix Cubed", "Carrier Strike: South Pacific", "Cartels & Cutthroat$", "Champions of Krynn", "Clash of Steel: Future Edition", "Clash of Steel: World War II, Europe 1939-45", "Computer Baseball", "Conflict: Korea the First Year 1950-51", "Conflict: Middle East", "Curse of the Azure Bonds", "Dark Sun: Shattered Lands", "Dark Sun: Wake of the Ravager", "Death Knights of Krynn", "Demon's Winter", "Eye of the Beholder III: Assault on Myth Drannor", "Fantasy General", "First Over Germany", "Galactic Gladiators", "Gary Grigsby's Pacific War", "Gary Grigsby's War in Russia", "Gettysburg: The Turning Point", "Kampfgruppe", "Line in the Sand, A", "Mech Brigade", "Medieval Lords: Soldier Kings of Europe", "Nam", "No Greater Glory: The American Civil War", "Operation Market Garden", "Panzer General", "Phantasie", "Phantasie III: Wrath of Nikademus", "Pool of Radiance", "Pools of Darkness", "President Elect", "President Elect: 1988 Edition", "Prophecy of the Shadow", "Rebel Charge at Chickamauga", "Red Lightning", "Renegade Legion: Interceptor", "Rings of Zilfin", "Roadwar 2000", "Roadwar Europa", "Second Front: Germany Turns East", "Secret of the Silver Blades", "Shiloh: Grant's Trial in The West", "Sons of Liberty", "Star Command", "Steel Panthers", "Steel Panthers II: Modern Battles", "Steel Panthers III", "Stellar Crusade", "Storm Across Europe", "Sword of Aragon", "Typhoon of Steel", "War of the Lance", "Wargame Construction Set", "Wargame Construction Set II: Tanks!", "Wargame Construction Set III: Age of Rifles 1846–1905", "Warp Factor, The", "Warship", "Western Front: The Liberation of Europe 1944-1945", "Wizard's Crown", "World of Aden: Thunderscape"],
+            dosinterplay_world: ["Bard's Tale Construction Set, The", "Bard's Tale II, The: The Destiny Knight", "Bard's Tale, The", "Battle Chess", "Battle Chess 4000", "Battle Chess Enhanced CD-ROM", "Battle Chess II: Chinese Chess", "Borrowed Time", "Descent to Undermountain", "Dragon Wars", "Fallout", "J.R.R. Tolkien's The Lord of the Rings, Vol. I", "J.R.R. Tolkien's The Lord of the Rings, Vol. II: The Two Towers", "Lexi-Cross", "Mario Teaches Typing", "Mechanized Assault & Exploration", "Mindshadow", "Neuromancer", "Star Reach", "Star Trek: 25th Anniversary", "Star Trek: Judgment Rites", "Stonekeep", "Tass Times in Tonetown", "Tracer Sanction, The", "Wasteland"],
+            dosdynamix_world: ["A-10 Tank Killer", "Abrams Battle Tank", "Aces of the Deep Expansion Disk", "Aces of the Pacific", "Aces Over Europe", "Adventures of Willy Beamish, The", "Alien Legacy", "Arcticfox", "Betrayal at Krondor", "Caveman Ughlympics", "Championship Baseball", "Command: Aces of the Deep", "David Wolf: Secret Agent", "Deathtrack", "Die Hard", "Front Page Sports Football", "Front Page Sports Football Pro", "Front Page Sports: Baseball '94", "GBA Championship Basketball: Two-on-Two", "Ghostbusters II", "Heart of China", "Hunter Hunted", "Incredible Machine 3, The", "Incredible Machine, The", "MechWarrior", "Metaltech: Battledrome", "Metaltech: Earthsiege", "Nova 9: The Return of Gir Draxon", "Pete Rose Pennant Fever", "Red Baron", "Red Baron: Mission Builder", "Rise of the Dragon", "Sid & Al's Incredible Toons", "Sierra Soccer", "Skyfox II: The Cygnus Conflict", "Space Quest V", "Stellar 7", "Train, The: Escape to Normandy", "WWII: 1946"],
+            dosbullfrog_world: ["Dungeon Keeper", "Genewars", "Hi-Octane", "Magic Carpet", "Magic Carpet 2", "Populous", "Populous II: Trials of the Olympian Gods", "Powermonger", "Syndicate", "Syndicate Wars", "Theme Hospital", "Theme Park", "Tube"],
+            dosdelphine_world: ["Another World", "Cruise for a Corpse", "Fade to Black", "Flashback", "Future Wars", "Operation Stealth"],
+            dosapogee_world: ["Arctic Adventure", "Beyond the Titanic", "Bio Menace", "Cosmo's Cosmic Adventure", "Crystal Caves", "Duke Nukem", "Duke Nukem 3D", "Duke Nukem II", "Kroz Trilogy, The", "Lost Adventures of Kroz, The", "Major Stryker", "Monster Bash", "Realms of Chaos", "Rise of the Triad", "ScubaVenture: The Search for Pirate's Treasure", "Secret Agent", "Shadow Warrior", "Stargunner", "Super Kroz Trilogy, The", "Supernova", "Trek Trivia", "Word Whiz"],
+            dostopo_world: ["Black Crown", "Emilio Butragueño Fútbol", "Lorna", "Luigi en circusland", "Luigi y Spaghetti", "Mad Mix game", "Mad Mix game 2", "Olimpiadas 92", "Perico Delgado Maillot Amarillo", "R.A.M.", "Rock'n Roller", "Silent Shadow", "Stardust", "Super Scrylis", "Titanic", "Tour 91", "Viaje al centro de la tierra", "Zona 0"],
+            dosnwc_world: ["Heroes of Might and Magic", "Heroes of Might and Magic II: The Succession Wars", "Iron Cross", "King's Bounty", "Might and Magic Book One: The Secret of the Inner Sanctum", "Might and Magic II: Gates to Another World", "Might and Magic III: Isles of Terra", "Might and Magic IV: Clouds of Xeen", "Might and Magic V: Darkside of Xeen", "Might and Magic: World of Xeen (enhanced CD)", "Nuclear War", "Planet's Edge", "Tunnels & Trolls: Crusaders of Khazan", "Zephyr"],
+            dosmaxis_world: ["SimAnt", "SimCity", "SimCity 2000", "SimEarth: The Living Planet", "SimFarm", "SimLife", "SkyChase", "Unnatural Selection"],
+            dosblizzard_world: ["Blackthorne", "Lost Vikings 2, The", "Lost Vikings, The", "Warcraft II: Beyond the Dark Portal", "Warcraft II: Tides of Darkness", "Warcraft: Orcs & Humans"],
+            dosrevolution_world: ["Beneath a Steel Sky", "Broken Sword: The Shadow of the Templars", "Lure of the Temptress"],
+            dosinfocom_world: ["Arthur: The Quest for Excalibur", "Ballyhoo", "Beyond Zork: The Coconut of Quendor", "Border Zone", "Bureaucracy", "Cutthroats", "Deadline", "Enchanter", "Fooblitzky", "Gamma Force in Pit of a Thousand Screams", "Hitchhiker's Guide to the Galaxy, The", "Hollywood Hijinx", "Infidel", "James Clavell's Shogun", "Journey", "Lane Mastodon vs. the Blubbermen", "Leather Goddesses of Phobos", "Leather Goddesses of Phobos 2: Gas Pump Girls Meet the Pulsating Inconvenience from Planet X!", "Lurking Horror, The", "Mind Forever Voyaging, A", "Moonmist", "Nord and Bert Couldn't Make Head or Tail of It", "Planetfall", "Plundered Hearts", "Return to Zork", "Seastalker", "Sherlock: The Riddle of the Crown Jewels", "Sorcerer", "Spellbreaker", "Starcross", "Stationfall", "Suspect", "Suspended: A Cryogenic Nightmare", "Trinity", "Wishbringer: The Magick Stone of Dreams", "Witness, The", "Zork I: The Great Underground Empire", "Zork II: The Wizard of Frobozz", "Zork III: The Dungeon Master", "Zork Zero: The Revenge of Megaboz", "ZorkQuest II: The Crystal of Doom", "ZorkQuest: Assault on Egreth Castle"],
+            dosdinamicmm_world: ["Arctic Moves", "Los Justicieros", "PC Fútbol 2.0", "PC Fútbol 3.0", "PC Fútbol 4.0", "PC Fútbol 5.0"],
+            dossirtech_world: ["Deep Space: Operation Copernicus", "Freakin' Funky Fuzzballs", "Jagged Alliance: Deadly Games", "Nemesis: The Wizardry Adventure", "Wizardry II: The Knight of Diamonds", "Wizardry III: Legacy of Llylgamyn", "Wizardry IV: The Return of Werdna", "Wizardry V: Heart of the Maelstrom", "Wizardry VI: Bane of the Cosmic Forge", "Wizardry VII: Crusaders of the Dark Savant", "Wizardry: Proving Grounds of the Mad Overlord"],
+            doslookingglass_world: ["Car and Driver", "Chuck Yeager's Advanced Flight Trainer", "Flight Unlimited", "System Shock", "Terra Nova: Strike Force Centauri", "Ultima Underworld II: Labyrinth of Worlds", "Ultima Underworld: The Stygian Abyss"],
+            dosopera_world: ["Goody", "La abadía del crimen", "La colmena", "Livingstone supongo", "Livingstone supongo II", "Mot", "Mundial de fútbol", "Mutan Zone", "Poli Díaz", "Sol negro"],
+        };
+        if (DOS_GAMES) Object.assign(gameLists, DOS_LISTS);
+        // Por año de fundación. desc = lo que sale al entrar en su lista
+        const DOS_DEVS = [
+            { id: 'dossierra', name: 'Sierra On-Line', brand: 'dos', desc: 'Juegos de DOS hechos por Sierra (aventuras de King\'s Quest, Space Quest, Larry...)' },
+            { id: 'dosinfocom', name: 'Infocom', brand: 'dos', desc: 'Aventuras de texto e Infocomics de Infocom para IBM PC' },
+            { id: 'dosssi', name: 'SSI', brand: 'dos', desc: 'Strategic Simulations: AD&D Gold Box, Panzer General, wargames... (sin los que solo editó)' },
+            { id: 'dosmicroprose', name: 'MicroProse', brand: 'dos', desc: 'Juegos de DOS hechos por MicroProse y MPS Labs (sin los que solo editó)' },
+            { id: 'doslucas', name: 'LucasArts', brand: 'dos', desc: 'Lucasfilm Games y LucasArts: aventuras, simuladores y Star Wars en DOS' },
+            { id: 'dosinterplay', name: 'Interplay', brand: 'dos', desc: 'Bard\'s Tale, Wasteland, Battle Chess, Star Trek, Fallout... (sin los que solo editó)' },
+            { id: 'dosorigin', name: 'Origin Systems', brand: 'dos', desc: 'Ultima, Wing Commander y demás juegos de DOS hechos por Origin (incluye expansiones)' },
+            { id: 'dosdinamic', name: 'Dinamic', brand: 'dos', desc: 'Versiones para PC de los juegos de Dinamic Software (1986-1992)' },
+            { id: 'dosdynamix', name: 'Dynamix', brand: 'dos', desc: 'Red Baron, Rise of the Dragon, Betrayal at Krondor, The Incredible Machine...' },
+            { id: 'doswestwood', name: 'Westwood Studios', brand: 'dos', desc: 'Juegos de DOS hechos por Westwood (Eye of the Beholder, Kyrandia, Dune II, C&C...)' },
+            { id: 'dostopo', name: 'Topo Soft', brand: 'dos', desc: 'Versiones para PC de los juegos de Topo Soft (1987-1994)' },
+            { id: 'dosapogee', name: 'Apogee', brand: 'dos', desc: 'Apogee / 3D Realms: Kroz, Duke Nukem, Cosmo, Rise of the Triad... (solo los que hizo ella)' },
+            { id: 'dosbullfrog', name: 'Bullfrog', brand: 'dos', desc: 'Populous, Syndicate, Theme Park, Magic Carpet, Dungeon Keeper...' },
+            { id: 'dosdelphine', name: 'Delphine Software', brand: 'dos', desc: 'Future Wars, Another World, Flashback, Fade to Black...' },
+            { id: 'dosid', name: 'id Software', brand: 'dos', desc: 'Commander Keen, Wolfenstein 3D, Doom, Quake y los juegos de Softdisk' },
+            { id: 'dosdinamicmm', name: 'Dinamic Multimedia', brand: 'dos', desc: 'PC Fútbol y demás juegos de DOS de Dinamic Multimedia (1993-1996). Lista por completar' },
+            // Tercera tanda (el menú las ordena por nombre)
+            { id: 'dosnwc', name: 'New World Computing', brand: 'dos', desc: 'Might and Magic, King\'s Bounty y Heroes of Might and Magic en DOS' },
+            { id: 'dossirtech', name: 'Sir-Tech', brand: 'dos', desc: 'Wizardry I a VII, Jagged Alliance: Deadly Games y Nemesis' },
+            { id: 'dosmaxis', name: 'Maxis', brand: 'dos', desc: 'SimCity, SimCity 2000, SimEarth, SimAnt... (solo los que hizo Maxis)' },
+            { id: 'dosblizzard', name: 'Blizzard', brand: 'dos', desc: 'The Lost Vikings, Blackthorne y Warcraft I y II (Diablo ya es de Windows)' },
+            { id: 'dosrevolution', name: 'Revolution Software', brand: 'dos', desc: 'Lure of the Temptress, Beneath a Steel Sky y Broken Sword' },
+            { id: 'doslookingglass', name: 'Looking Glass', brand: 'dos', desc: 'Ultima Underworld, System Shock, Flight Unlimited... (incluye Lerner Research y Blue Sky)' },
+            { id: 'dosopera', name: 'Opera Soft', brand: 'dos', desc: 'Versiones PC de La abadía del crimen, Livingstone supongo, Goody... Lista por completar' }
+        ];
 
         // Orden: Nintendo, Sega, Neo Geo (SNK) y Atari; dentro de cada marca, por fecha de lanzamiento
         const CONSOLES = [
@@ -1842,6 +1917,8 @@
             { id: 'msx', name: 'MSX' },                       // 1983
             { id: 'msx2', name: 'MSX2' },                     // 1985
             { id: 'gx4000', name: 'Amstrad GX4000' },         // 1990
+            // MS-DOS (en pruebas, ver DOS_GAMES): cada desarrolladora es una "consola" con una sola lista
+            ...(DOS_GAMES ? DOS_DEVS : []),
             // ===== APARTADO CONSOLAS (hardware): modelos de consola por región; hw: true =====
             // art: reutiliza el dibujo de la tarjeta de juegos de esa consola. Game & Watch conserva su id 'gw'
             // (así nadie pierde lo que ya tenía marcado)
@@ -2015,7 +2092,9 @@
         };
         // Menú agrupado por marcas (bloques con marco de neón y etiqueta). false = todas seguidas
         const BRAND_GROUPS = true;
-        const BRAND_LABELS = { nintendo: 'NINTENDO', sega: 'SEGA', snk: 'NEO GEO', atari: 'ATARI', sony: 'SONY', nec: 'NEC', microsoft: 'MICROSOFT', blaze: 'BLAZE', otras: 'OTRAS CONSOLAS', lcd: 'MAQUINITAS', pc: 'ORDENADORES' };
+        // Dentro de cada marca, consolas y compañías por orden alfabético. false = por año, como estaban en CONSOLES
+        const BRAND_ALPHA = true;
+        const BRAND_LABELS = { nintendo: 'NINTENDO', sega: 'SEGA', snk: 'NEO GEO', atari: 'ATARI', sony: 'SONY', nec: 'NEC', microsoft: 'MICROSOFT', blaze: 'BLAZE', otras: 'OTRAS CONSOLAS', lcd: 'MAQUINITAS', pc: 'ORDENADORES', dos: 'MS-DOS' };
         CONSOLES.forEach(c => { if (c.brand) BRANDS[c.id] = c.brand; }); // marca de las entradas del apartado Consolas
         const brandOf = id => (BRAND_FRAMES && BRANDS[id]) || '';
         // En las maquinitas y en el apartado Consolas se cuentan modelos, no juegos
@@ -2081,6 +2160,11 @@
             tigerlcd: { all: 'Todos los tipos', pick: 'Selecciona el tipo' },
             tamagotchi: { all: 'Todas las generaciones', pick: 'Selecciona la generación' }
         };
+        // MS-DOS: una sola lista por desarrolladora (en lugar de regiones)
+        DOS_DEVS.forEach(c => {
+            SUBLISTS[c.id] = { world: { label: 'Juegos de MS-DOS', desc: c.desc } };
+            SUBLIST_WORDS[c.id] = { all: 'Todos sus juegos de MS-DOS', pick: 'Abre la lista' };
+        });
         const regionsFor = id => Object.keys(SUBLISTS[id] || REGIONS).filter(r => gameLists[`${id}_${r}`]);
         const subInfo = (cid, r) => (SUBLISTS[cid] && SUBLISTS[cid][r]) || REGIONS[r] || { label: r, desc: '' };
         const subLabel = (cid, r) => subInfo(cid, r).label;
@@ -2479,6 +2563,7 @@
                 if (!g) groups.push(g = { brand: b, consoles: [] });
                 g.consoles.push(c);
             });
+            if (BRAND_ALPHA) groups.forEach(g => g.consoles.sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base', numeric: true })));
             return groups.map(g => `
                 <section class="brand-group" data-brand="${g.brand}">
                     <h2 class="brand-label">${esc(BRAND_LABELS[g.brand] || g.brand.toUpperCase())}</h2>
