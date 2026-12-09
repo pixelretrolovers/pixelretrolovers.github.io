@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Jersey+15&amp;family=Chakra+Petch:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+.mca-guia summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
@@ -32,6 +33,21 @@ body{margin:0}
         <span id="siteName" style="display: inline-block; font-size: calc((min(1104px, 100vw - 2 * clamp(16px, 4vw, 48px)) - 44px) / 18.4); font-size: calc((100cqw - 8px) / 18.6); line-height: 1.3; white-space: nowrap; color: transparent; background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 18%, #c9f6ff 18%, #c9f6ff 36%, #33d6ff 36%, #33d6ff 54%, #3d7bff 54%, #3d7bff 72%, #9b5cff 72%, #9b5cff 100%); background-size: 100% 1.3em; background-repeat: repeat-y; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0.04em 0.04em 0 #6a2fd6) drop-shadow(0.04em 0.04em 0 #4a24a8) drop-shadow(0.04em 0.04em 0 #2a1a55) drop-shadow(0.03em 0.03em 0 #0a0a10) drop-shadow(0 0 0.18em rgba(51,214,255,0.55)) drop-shadow(0 0 0.45em rgba(155,92,255,0.45))">PIXEL RETRO LOVERS</span>
       </h1>
     </div>
+        <div style="box-sizing: border-box; width: calc(100% - 2 * clamp(16px, 4vw, 48px)); max-width: 1104px; margin: 14px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+          <span id="liveOn" hidden>
+          <a href="https://www.twitch.tv/pixelretrolovers" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 14px; background: rgba(40,6,12,0.7); border: 2px solid #ff8a95; border-radius: 6px; box-shadow: 0 0 6px #ff2a3d, 0 0 16px #ff2a3d99, inset 0 0 8px #ff2a3d66; color: #ffd6da; text-decoration: none; font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: 19px; text-shadow: 0 0 4px #ff2a3d, 0 0 10px #ff2a3d; font-weight: 400" aria-label="En directo en Twitch: ver el directo">
+            <span style="width: 14px; height: 14px; flex: none; background: #ff2a3d; box-shadow: 0 0 3px #ffffff, 0 0 8px #ff2a3d, 0 0 16px #ff2a3d, 0 0 28px #ff2a3d99" aria-hidden="true"></span>
+            <span>On line</span>
+          </a>
+        </span>
+        <span id="liveOff">
+          <span role="img" aria-label="Twitch: sin directo ahora" title="Sin directo ahora" style="align-self: flex-start; display: block; width: 14px; height: 14px; margin: 4px 0; background: #5a5a66; border: 2px solid #3a3a44"></span>
+        </span>
+          <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 12px; color: #f7f4ff; font-size: clamp(14px, 1.5vw, 17px); font-weight: 600; line-height: 1.2">
+            <span>Directos todos los días a las</span>
+            <span style="display: inline-flex; align-items: center; padding: 6px 8px 5px; border: 2px solid #33d6ff; border-radius: 4px; box-shadow: 0 0 6px #33d6ff88; font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: clamp(17px, 1.1vw, 20px); line-height: 1; color: #d8f8ff; white-space: nowrap; font-weight: 400">23:55</span>
+          </span>
+        </div>
     <nav style="max-width: 1200px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px" aria-label="Principal">
       <a href="#inicio" style="display: flex; align-items: center; min-height: 44px; flex: none">
         <img src="avatar.jpg" alt="Inicio" style="width: 56px; height: 56px; object-fit: cover; image-rendering: pixelated; border: 3px solid #9b5cff; box-shadow: 4px 4px 0 0 #3d7bff; flex: none">
@@ -40,6 +56,7 @@ body{margin:0}
         <a href="#canales" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #1c1830; color: #f2eefc; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #2a1a55; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">Canales</a>
         <a href="#juegos" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #1c1830; color: #f2eefc; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #2a1a55; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">Juegos</a>
         <a href="#desarrollo" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #1c1830; color: #f2eefc; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #2a1a55; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">En desarrollo</a>
+        <a href="#encuesta" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #1c1830; color: #f2eefc; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #2a1a55; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">Encuesta</a>
         <a href="#aportes" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #1c1830; color: #f2eefc; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #2a1a55; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">Aportes</a>
         <a href="https://discord.gg/YK7VYjHjY" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #1c1830; color: #f2eefc; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #2a1a55; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">Discord</a>
         <a href="#contacto" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #9b5cff; color: #0a0a10; border: 3px solid #2a1a55; box-shadow: 0 4px 0 0 #3d7bff; font-family: 'Press Start 2P', monospace; font-size: 11px; text-decoration: none">Contacto</a>
@@ -60,23 +77,32 @@ body{margin:0}
         <p style="margin: 0; color: #bdb5d6; font-size: 16px">La app de <strong style="color: #f2eefc">Pixel Retro Lovers GAMES</strong> para coleccionistas de videojuegos retro.</p>
       </div>
     </div>
-    <div>
+    <div style="display: flex; flex-direction: column; gap: 18px">
 
-      <!-- Versión PC (se usa desde el navegador) -->
+      <!-- Versión web (se usa desde el navegador) -->
       <a href="micartuchadapp" style="display: flex; flex-direction: column; gap: 12px; color: #f2eefc; text-decoration: none">
         <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px">
           <span style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Press Start 2P', monospace; font-size: 12px; color: #33d6ff; white-space: nowrap">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#33d6ff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
             VERSIÓN WEB
           </span>
-          <span style="font-size: 14px; line-height: 1.4; color: #bdb5d6">[¿La quieres en el móvil? Ábrela, toca el menú <strong style="color: #f2eefc">⋮</strong> del navegador y elige <strong style="color: #f2eefc">«Añadir a pantalla de inicio»</strong>. En iPhone: botón <strong style="color: #f2eefc">Compartir</strong> → <strong style="color: #f2eefc">«Añadir a pantalla de inicio»</strong>]</span>
         </span>
         <span style="font-size: clamp(18px, 2vw, 22px); font-weight: 600; line-height: 1.3">Toda tu colección retro en un solo sitio.</span>
-        <span style="color: #bdb5d6; font-size: 15px">Consolas, maquinitas y videojuegos: marca lo que tienes y lo que buscas, y completa tus full sets. Gratis y sin descargas.</span>
+        <span style="color: #bdb5d6; font-size: 15px">Tu inventario de videojuegos de consola y de PC, consolas y maquinitas: marca lo que tienes y lo que buscas, y completa tus full sets. Gratis y desde el navegador.</span>
         <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 4px">
           <span style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; background: #33d6ff; color: #0a0a10; font-weight: 700; font-size: 16px; border-radius: 4px; box-shadow: 0 0 10px #33d6ff88, inset -3px -3px 0 0 rgba(0,0,0,0.25)">ABRIR LA APP ▶</span>
         </span>
       </a>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <details class="mca-guia" style="border-left: 3px solid #33d6ff; padding: 2px 0 2px 12px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #f2eefc; min-height: 32px">📱 Descarga para Android <span style="color: #33d6ff; font-weight: 500">(guía ▾)</span></summary>
+          <ol style="margin: 6px 0 4px; padding-left: 22px; color: #bdb5d6; font-size: 15px; line-height: 1.5"><li>Abre la app en <strong style="color: #f2eefc">Chrome</strong>.</li><li>Toca el menú <strong style="color: #f2eefc">⋮</strong> (arriba a la derecha).</li><li>Elige <strong style="color: #f2eefc">«Añadir a pantalla de inicio»</strong> o <strong style="color: #f2eefc">«Instalar aplicación»</strong>.</li></ol>
+        </details>
+        <details class="mca-guia" style="border-left: 3px solid #33d6ff; padding: 2px 0 2px 12px">
+          <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #f2eefc; min-height: 32px">📱 Descarga para iPhone <span style="color: #33d6ff; font-weight: 500">(guía ▾)</span></summary>
+          <ol style="margin: 6px 0 4px; padding-left: 22px; color: #bdb5d6; font-size: 15px; line-height: 1.5"><li>Abre la app en <strong style="color: #f2eefc">Safari</strong>.</li><li>Toca el botón <strong style="color: #f2eefc">Compartir</strong> (el cuadrado con la flecha).</li><li>Elige <strong style="color: #f2eefc">«Añadir a pantalla de inicio»</strong> y pulsa <strong style="color: #f2eefc">Añadir</strong>.</li></ol>
+        </details>
+      </div>
 
     </div>
   </section>
@@ -85,21 +111,6 @@ body{margin:0}
   <section id="canales" style="background: rgba(18,15,31,0.72); border-bottom: 4px solid #2a1a55">
     <div style="max-width: 1200px; margin: 0 auto; padding: clamp(14px, 2vw, 24px) clamp(16px, 4vw, 48px) clamp(40px, 6vw, 72px); display: flex; flex-direction: column; gap: 32px">
       <div style="display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
-          <span id="liveOn" hidden>
-          <a href="https://www.twitch.tv/pixelretrolovers" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 14px; background: rgba(40,6,12,0.7); border: 2px solid #ff8a95; border-radius: 6px; box-shadow: 0 0 6px #ff2a3d, 0 0 16px #ff2a3d99, inset 0 0 8px #ff2a3d66; color: #ffd6da; text-decoration: none; font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: 19px; text-shadow: 0 0 4px #ff2a3d, 0 0 10px #ff2a3d; font-weight: 400" aria-label="En directo en Twitch: ver el directo">
-            <span style="width: 14px; height: 14px; flex: none; background: #ff2a3d; box-shadow: 0 0 3px #ffffff, 0 0 8px #ff2a3d, 0 0 16px #ff2a3d, 0 0 28px #ff2a3d99" aria-hidden="true"></span>
-            <span>On line</span>
-          </a>
-        </span>
-        <span id="liveOff">
-          <span role="img" aria-label="Twitch: sin directo ahora" title="Sin directo ahora" style="align-self: flex-start; display: block; width: 14px; height: 14px; margin: 4px 0; background: #5a5a66; border: 2px solid #3a3a44"></span>
-        </span>
-          <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 12px; color: #f7f4ff; font-size: clamp(14px, 1.5vw, 17px); font-weight: 600; line-height: 1.2">
-            <span>Directos todos los días a las</span>
-            <span style="display: inline-flex; align-items: center; padding: 6px 8px 5px; border: 2px solid #33d6ff; border-radius: 4px; box-shadow: 0 0 6px #33d6ff88; font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: clamp(17px, 1.1vw, 20px); line-height: 1; color: #d8f8ff; white-space: nowrap; font-weight: 400">23:55</span>
-          </span>
-        </div>
         <h2 style="margin: 0; font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: clamp(28px, 2.4vw, 40px); line-height: 1.4; font-weight: 400">Mis canales</h2>
         <p style="margin: 0; color: #bdb5d6">Búscame como <strong style="color: #f2eefc">@pixelretrolovers</strong> en todas las redes.</p>
       </div>
@@ -276,6 +287,27 @@ Si echas de menos las recreativas de los 80, prepárate para volver a 1983. Inse
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a0a10" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"></path></svg>
         Apoya el desarrollo
       </a>
+    </div>
+  </section>
+
+  <!-- ENCUESTA -->
+  <section id="encuesta" style="box-sizing: border-box; width: calc(100% - 2 * clamp(16px, 4vw, 48px)); max-width: 1104px; margin: clamp(40px, 6vw, 72px) auto; padding: clamp(16px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px; background: rgba(18,15,31,0.8); border: 3px solid #ffffff; border-radius: 10px; box-shadow: 0 0 2px #ffffff, 0 0 8px #ffffff, 0 0 18px #ffffffaa, 0 0 40px #ffffff55, inset 0 0 8px #ffffff88, inset 0 0 22px #ffffff33">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: 18px; color: #d8f8ff; letter-spacing: 0.04em">ENCUESTA</span>
+      <h2 style="margin: 0; font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-weight: 400; font-size: clamp(28px, 2.4vw, 40px); line-height: 1.3">¡Mójate! ¿Cuál ha sido la mejor consola de la historia?</h2>
+    </div>
+    <div id="pollMsg" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid #33d6ff; border-radius: 6px; background: rgba(51,214,255,0.1); box-shadow: 0 0 8px #33d6ff66; color: #d8f8ff; font-size: 16px">
+      <span aria-hidden="true" style="font-size: 20px">👆</span><span><strong style="color: #ffffff">Pulsa tu consola favorita para votar.</strong> Un voto por persona.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(20px, 3vw, 40px); align-items: center">
+      <div style="position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto">
+        <canvas id="pollChart" role="img" aria-label="Gráfico circular con los votos de cada consola" style="width: 100%; height: 100%"></canvas>
+        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none">
+          <span id="pollTotal" style="font-family: 'Jersey 15', 'Chakra Petch', sans-serif; font-size: 48px; line-height: 1; color: #ffffff; text-shadow: 0 0 10px #ffffff88">0</span>
+          <span style="color: #bdb5d6; font-size: 15px">votos</span>
+        </div>
+      </div>
+      <div id="pollList" style="display: flex; flex-direction: column; gap: 8px"></div>
     </div>
   </section>
 
@@ -564,6 +596,87 @@ Si echas de menos las recreativas de los 80, prepárate para volver a 1983. Inse
       byId('twFollowers').textContent = d.count.toLocaleString('es-ES');
     })
     .catch(function () {});
+
+  // ---------- Encuesta: mejor consola de la historia ----------
+  (function () {
+    var OPTS = ['Super Nintendo', 'Mega Drive', 'Game Boy', 'Game Gear', 'PlayStation 1', 'PlayStation 2', 'Dreamcast', 'Xbox 360', 'PC Engine'];
+    var COLS = ['#9b5cff', '#3d7bff', '#39e58c', '#33d6ff', '#ff4fa3', '#ff8a3d', '#ffd23d', '#8bff3d', '#c9c2e0'];
+    var counts = OPTS.map(function () { return 0; });
+    var mine = -1, voted = false, busy = false;
+    try { var m = localStorage.getItem('prl_poll1'); if (m !== null) { mine = parseInt(m, 10); voted = true; } } catch (e) {}
+    var cv = byId('pollChart'), list = byId('pollList'), msg = byId('pollMsg');
+    function chart() {
+      var size = cv.clientWidth || 300, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = size * dpr; cv.height = size * dpr;
+      var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, size, size);
+      var r = size / 2, total = counts.reduce(function (a, b) { return a + b; }, 0), a = -Math.PI / 2;
+      c.lineWidth = size * 0.16;
+      if (!total) { c.strokeStyle = '#2a1a55'; c.beginPath(); c.arc(r, r, r - c.lineWidth / 2 - 6, 0, Math.PI * 2); c.stroke(); }
+      counts.forEach(function (v, i) {
+        if (!v) return;
+        var b = a + Math.PI * 2 * v / total;
+        c.strokeStyle = COLS[i]; c.shadowColor = COLS[i]; c.shadowBlur = i === mine ? 16 : 6;
+        c.beginPath(); c.arc(r, r, r - c.lineWidth / 2 - 6, a, b); c.stroke();
+        a = b;
+      });
+      byId('pollTotal').textContent = total.toLocaleString('es-ES');
+    }
+    function sw(i) { return '<span style="width: 14px; height: 14px; flex: none; border-radius: 3px; background: ' + COLS[i] + '; box-shadow: 0 0 6px ' + COLS[i] + '"></span>'; }
+    function render() {
+      var total = counts.reduce(function (a, b) { return a + b; }, 0);
+      list.innerHTML = '';
+      OPTS.forEach(function (name, i) {
+        if (!voted) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; background: #0a0a10; color: #f2eefc; border: 2px solid #3a2f66; border-radius: 6px; font: 600 16px "Chakra Petch", sans-serif; text-align: left; cursor: pointer';
+          b.innerHTML = '<span style="display: flex; align-items: center; gap: 10px">' + sw(i) + name + '</span><span style="flex: none; padding: 3px 10px; border: 2px solid #33d6ff; border-radius: 4px; color: #d8f8ff; font: 400 16px \'Jersey 15\', sans-serif; letter-spacing: 0.05em; box-shadow: 0 0 6px #33d6ff66">VOTAR</span>';
+          b.onmouseenter = function () { b.style.borderColor = COLS[i]; b.style.boxShadow = '0 0 10px ' + COLS[i] + '88'; };
+          b.onmouseleave = function () { b.style.borderColor = '#3a2f66'; b.style.boxShadow = 'none'; };
+          b.onclick = function () { vote(i); };
+          list.appendChild(b);
+        } else {
+          var p = total ? Math.round(counts[i] * 100 / total) : 0;
+          var d = document.createElement('div');
+          d.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; padding: 4px 12px; border-radius: 6px; font-size: 16px;' + (i === mine ? ' background: rgba(255,255,255,0.08); border: 2px solid #ffffff; box-shadow: 0 0 8px #ffffff66' : ' border: 2px solid transparent');
+          d.innerHTML = '<span style="display: flex; align-items: center; gap: 10px">' + sw(i) + name + (i === mine ? ' <span style="color: #ffffff; font-size: 13px">✔ tu voto</span>' : '') + '</span><span style="color: #bdb5d6; white-space: nowrap"><strong style="color: #ffffff; font-weight: 600">' + counts[i].toLocaleString('es-ES') + '</strong> · ' + p + ' %</span>';
+          list.appendChild(d);
+        }
+      });
+      chart();
+    }
+    function setMsg(icon, html) { msg.innerHTML = '<span aria-hidden="true" style="font-size: 20px">' + icon + '</span><span>' + html + '</span>'; }
+    function apply(d) {
+      if (!d || !Array.isArray(d.counts)) return;
+      counts = OPTS.map(function (_, i) { return d.counts[i] || 0; });
+      if (d.voted) voted = true;
+    }
+    function vote(i) {
+      if (busy) return; busy = true;
+      fetch(API + '/api/poll', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ option: i }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          apply(d); voted = true;
+          if (d.ok) { mine = i; try { localStorage.setItem('prl_poll1', String(i)); } catch (e) {} setMsg('✔', '<strong style="color: #ffffff">¡Gracias por votar!</strong> Has votado por ' + OPTS[i] + '.'); }
+          else setMsg('ℹ️', 'Ya se ha votado desde esta conexión. Aquí tienes los resultados.');
+          render();
+        })
+        .catch(function () { setMsg('⚠️', 'No se ha podido registrar el voto ahora mismo. Inténtalo más tarde.'); })
+        .then(function () { busy = false; });
+    }
+    if (voted) setMsg('✔', '<strong style="color: #ffffff">Ya has votado.</strong> Estos son los resultados.');
+    render();
+    fetch(API + '/api/poll', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        var was = voted; apply(d);
+        if (voted && !was) setMsg('✔', '<strong style="color: #ffffff">Ya se ha votado desde esta conexión.</strong> Estos son los resultados.');
+        render();
+      })
+      .catch(function () {});
+    try { new ResizeObserver(chart).observe(cv); } catch (e) {}
+  })();
 
   // ---------- Roblo Ibiza subscribers ----------
   function loadRoblo() {
